@@ -1,0 +1,52 @@
+code,name,line,is_interchange,is_active
+MF001,Airport,Blue,false,true
+MF002,Meenambakkam,Blue,false,true
+MF003,OTA - Nanganallur Road,Blue,false,true
+MF004,Arignar Anna Alandur Metro,Blue / Green,true,true
+MF005,Guindy,Blue,false,true
+MF006,Little Mount,Blue,false,true
+MF007,Saidapet,Blue,false,true
+MF008,Nandanam,Blue,false,true
+MF009,Teynampet,Blue,false,true
+MF010,AG-DMS,Blue,false,true
+MF011,Thousand Light,Blue,false,true
+MF012,LIC,Blue,false,true
+MF013,Government Estate,Blue,false,true
+MF014,Puratchi Thalaivar Dr. M.G. Ramachandran Central Metro,Blue / Green,true,true
+MF015,High Court,Blue,false,true
+MF016,Mannadi,Blue,false,true
+MF017,Washermenpet,Blue,false,true
+MF018,Thyagaraya College,Blue,false,true
+MF019,Tondiarpet,Blue,false,true
+MF020,New Washermenpet,Blue,false,true
+MF021,Tollgate,Blue,false,true
+MF022,Kaladipet,Blue,false,true
+MF023,Thiruvotriyur Theradi Metro,Blue,false,true
+MF024,Thiruvotriyur,Blue,false,true
+MF025,Wimconagar,Blue,false,true
+MF026,Wimco Nagar Depot,Blue,false,true
+MF027,St. Thomas Mount,Green,false,true
+MF028,Ekkattuthangal,Green,false,true
+MF029,Ashok Nagar,Green,false,true
+MF030,Vadapalani,Green,false,true
+MF031,Arumbakkam,Green,false,true
+MF032,Puratchi Thalaivi Dr. J. Jayalalitha CMBT Metro,Green,false,true
+MF033,Koyambedu,Green,false,true
+MF034,Thirumangalam,Green,false,true
+MF035,Anna Nagar Tower,Green,false,true
+MF036,Anna Nagar East,Green,false,true
+MF037,Shenoy Nagar,Green,false,true
+MF038,Pachiappas College,Green,false,true
+MF039,Kilpauk,Green,false,true
+MF040,Nehru Park,Green,false,true
+MF041,Egmore,Green,false,true
+MF042,Porur Jn Metro,Phase II - Porur-Poonamallee,false,true
+MF043,Porur Bypass Metro,Phase II - Porur-Poonamallee,false,true
+MF044,Thelliyaragaram Metro,Phase II - Porur-Poonamallee,false,true
+MF045,Iyyapanthangal Metro,Phase II - Porur-Poonamallee,false,true
+MF046,Kattupakkam Metro,Phase II - Porur-Poonamallee,false,true
+MF047,Kumananchavadi Metro,Phase II - Porur-Poonamallee,false,true
+MF048,Karayanchavadi Metro,Phase II - Porur-Poonamallee,false,true
+MF049,Poonamallee Government Hospital Metro,Phase II - Porur-Poonamallee,false,true
+MF050,Poonamallee Bus Stand Metro,Phase II - Porur-Poonamallee,false,true
+MF051,Poonamallee Bypass Metro,Phase II - Porur-Poonamallee,false,true

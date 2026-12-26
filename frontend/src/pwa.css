@@ -1,0 +1,102 @@
+/* Phase 21: common install/connectivity shell, mobile navigation and touch sizing. */
+.pwa-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));background:#102e2e;color:#dbe9dc;min-height:52px;font-size:.76rem}
+.pwa-strip-status{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-weight:650;min-width:0}
+.pwa-status-dot{width:8px;height:8px;border-radius:50%;background:#b3c9a8;flex:none}.pwa-status-dot.disconnected{background:#e6ac77}
+.pwa-installed-label{color:#b1c8bb;font-weight:500;padding-left:8px;border-left:1px solid #587268}.pwa-ready{font-size:.71rem;color:#b5d6bd}
+.pwa-install{border:1px solid #719580;background:#20443d;color:#f2f8ed;border-radius:8px;min-height:36px;padding:7px 12px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.pwa-install:hover{background:#2e584a}.pwa-install span{font-size:1rem;line-height:1}
+.pwa-update{line-height:1.45;background:#f8efd9;color:#72531c;padding:10px 18px;border-bottom:1px solid #ead8b8;font-size:.82rem}
+.pwa-app-frame{min-height:100vh;min-height:100dvh}
+.pwa-dialog-backdrop{position:fixed;inset:0;z-index:1000;background:#0e2d2ce8;backdrop-filter:blur(8px);display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));overflow:auto}
+.pwa-dialog{width:min(100%,470px);padding:25px;border:1px solid #dce3df;border-radius:18px;box-shadow:0 15px 50px #0a222c40;background:#fff;color:#173b3c;max-height:calc(100dvh - 40px);overflow:auto;outline:none}
+.pwa-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.pwa-dialog h2{font-size:1.6rem;letter-spacing:-.04em;margin:0;line-height:1.2}
+.pwa-dialog p,.pwa-dialog li{line-height:1.55;font-size:.93rem;color:#536e64}
+.pwa-dialog p{margin:15px 0}.pwa-dialog ul{padding-left:20px;margin:10px 0}.pwa-dialog li{margin:12px 0}.pwa-dialog strong{color:#244f40}
+.pwa-dialog .pwa-caution{color:#855a26;background:#fcf1dc;border:1px solid #eddfbd;border-radius:8px;padding:12px;font-size:.85rem}
+.pwa-close{background:#edf4ef;border:0;border-radius:9px;color:#315e4e;font-size:1.5rem;font-weight:600;min-height:44px;min-width:44px}
+.pwa-connection-symbol{height:48px;width:48px;background:#f1e9cf;color:#835e24;border-radius:14px;font-size:1.8rem;display:grid;place-items:center;margin-bottom:20px}
+.pwa-connection .pwa-small{font-size:.74rem;margin-bottom:0}
+.pwa-mobile-nav{display:none}
+.sidebar .nav-icon svg{display:block;margin:auto}
+.workspace,.ad-workspace{min-height:calc(100vh - 52px)}
+.auth-shell,.ad-login-shell{min-height:calc(100vh - 52px)}
+/* Every major view remains scrollable; large maps and admin tables keep local
+   horizontal scrolling, rather than stretching the entire page. */
+.np-map-scroll,.ad-table-scroll{max-width:100%;overscroll-behavior-x:contain}
+@media(max-width:780px){
+  .pwa-strip{min-height:54px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  .pwa-install{min-height:44px;padding:8px 10px}
+  .pwa-strip-status{font-size:.73rem;gap:6px}
+  .pwa-installed-label{font-size:.68rem}
+  .ad-workspace .ad-sidebar nav{flex-wrap:wrap}
+  .ad-workspace .ad-sidebar nav button{min-height:44px;min-width:90px}
+  .ad-main,.ad-workspace .ad-card,.sec-events,.ad-split>*{min-width:0}
+  .ad-workspace .ad-filters input,.ad-workspace .sec-filters select,.ad-login-form input,.auth-form input,.workspace input:not([type=checkbox]):not([type=file]),.workspace select{font-size:16px!important;min-width:0;max-width:100%}
+  .ad-main .ad-button,.ad-login-form .ad-button,.sec-filters select{min-height:44px}
+  .ad-workspace .ad-main{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+}
+@media(max-width:700px){
+  .workspace .sidebar{position:relative;padding:15px max(15px,env(safe-area-inset-right)) 15px max(15px,env(safe-area-inset-left));gap:0}
+  .workspace .sidebar>nav{display:none}
+  .workspace .sidebar-bottom{top:12px;right:max(14px,env(safe-area-inset-right))}
+  .workspace .sidebar-bottom .logout{min-height:44px;align-items:center}
+  .workspace .main{padding:22px max(15px,env(safe-area-inset-right)) calc(98px + env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left))}
+  .pwa-mobile-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:2px;padding:6px max(8px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#fff;border-top:1px solid #d7e4d9;box-shadow:0 -3px 18px #173b3c13}
+  .pwa-mobile-nav>button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:58px;min-width:0;padding:6px 2px;border:0;border-radius:9px;background:transparent;color:#677e73;font-size:.69rem;font-weight:700;line-height:1.15}
+  .pwa-mobile-nav>button.pwa-nav-active{color:#174b3b;background:#e1efd9}
+  .pwa-mobile-nav>button svg{flex:none}
+  .pwa-mobile-badge{position:absolute;right:5px;top:3px;min-width:17px;border-radius:20px;background:#1c6d56;color:white;font-size:.62rem;padding:3px 4px;line-height:1;text-align:center}
+  .pwa-more-panel{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(100% + 8px);width:min(300px,calc(100% - 24px));border:1px solid #cfded4;border-radius:14px;padding:7px;background:white;box-shadow:0 8px 30px #173b3c26}
+  .pwa-more-panel>button{display:flex;align-items:center;gap:12px;min-height:48px;padding:11px 13px;border:0;border-radius:8px;background:transparent;color:#224c3e;width:100%;text-align:left;font-size:.86rem;font-weight:700}
+  .pwa-more-panel>button[aria-current=page]{background:#e1efd9}.pwa-more-panel>button svg{flex:none}
+  .pwa-more-count{margin-left:auto;padding:3px 7px;border-radius:15px;background:#dceede;color:#255a44;font-size:.7rem}
+  .workspace .segments button,.workspace .swap,.workspace .qr-download,.workspace .np-inspector-actions .button,.workspace .np-zoom button,.workspace .payment-actions .button{min-height:44px}
+  .workspace .swap{width:44px;height:44px;right:10px;top:70px}
+  .workspace .np-panel-heading h2,.workspace .section-heading h2{overflow-wrap:anywhere}
+  .workspace .ticket-top{flex-wrap:wrap}.workspace .ticket-meta{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .workspace .ticket-meta strong{overflow-wrap:anywhere;font-size:1rem}
+  .workspace .ticket-foot{flex-wrap:wrap}
+  .workspace .journey-layout .journey-list{max-height:290px}
+  .workspace .ticket-row>div:first-child{min-width:0}
+  .workspace .np-estimate{min-width:0}
+  .workspace .pa-actions button,.workspace .pa-tabs button{min-height:44px}
+  .auth-story{padding-top:22px;min-height:270px;gap:22px}.auth-copy h1{font-size:clamp(2.5rem,9vw,3.3rem)}
+  .auth-panel{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){
+  .pwa-strip{gap:6px}.pwa-install{font-size:.70rem;padding:6px 8px}.pwa-installed-label{display:none}
+  .pwa-mobile-nav>button{font-size:.61rem}.pwa-mobile-nav>button svg{width:20px;height:20px}
+  .workspace .main,.ad-workspace .ad-main{padding-left:12px;padding-right:12px}
+  .workspace .panel,.ad-workspace .ad-card{padding:14px}
+  .workspace .header h1,.ad-workspace .ad-header h1{font-size:1.8rem;overflow-wrap:anywhere}
+  .workspace .section-heading{align-items:flex-start}
+  .workspace .segments button{font-size:.73rem;padding:8px 4px}
+  .workspace .route{gap:8px}
+  .workspace .status{white-space:normal}
+  .workspace .np-estimate strong{font-size:1.4rem}
+  .ad-workspace .ad-filters label{min-width:105px}
+  .sec-filters label{min-width:110px}
+}
+
+.pwa-refresh-hidden{display:none!important}.pwa-app-frame[data-connection-blocked=true]{visibility:hidden}.pwa-connect-backdrop{background:#0e2d2c;backdrop-filter:none}
+@media(min-width:781px){
+  .pwa-strip{position:sticky;top:0;z-index:25}
+  .workspace .sidebar,.ad-workspace .ad-sidebar{top:52px;height:calc(100dvh - 52px);overflow-y:auto}
+}
+@media(max-width:780px){
+  .ad-workspace .ad-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+  .ad-workspace .ad-range-shortcuts{grid-column:1/-1}
+  .ad-workspace .ad-filters label{min-width:0;width:100%}
+  .ad-workspace .ad-filters input{min-height:44px;width:100%;padding:8px}
+  .ad-workspace .ad-table{min-width:780px}
+  .ad-workspace .sec-table{min-width:1050px}
+  .ad-workspace .ad-table td:first-child{min-width:122px}
+}
+@media(max-width:700px){
+  .workspace .np-ticket-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workspace .np-ticket-links .gate-link{grid-column:1/-1}
+  .workspace .np-ticket-links .button{min-height:48px;text-align:left;justify-content:center;line-height:1.35;padding:11px 10px;font-size:.86rem}
+  .workspace .pa-row-actions .button,.workspace .pa-row-actions .text-button,.workspace .pa-filter button,.workspace .pa-mark-all{min-height:44px}
+  .workspace .pa-row-actions .text-button{display:inline-flex;align-items:center}
+}
